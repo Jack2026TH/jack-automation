@@ -136,10 +136,15 @@ main {
   max-width: 46ch;
 }
 
+.hero-benefit {
+  margin-top: 10px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .hero-actions {
   margin-top: 28px;
 }
-
 .button {
   display: flex;
   align-items: center;
@@ -247,6 +252,45 @@ main {
 .price-none {
   font-weight: 500;
   color: var(--muted);
+}
+
+.card-included {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.card-included p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.card-included strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.card-link:hover {
+  background: var(--accent);
+  color: #fff;
 }
 
 .terms {
@@ -431,7 +475,8 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button {
+  .button,
+  .card-link {
     transition: none;
   }
 
