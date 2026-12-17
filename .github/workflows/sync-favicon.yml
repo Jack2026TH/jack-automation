@@ -1,0 +1,24 @@
+name: Sync favicon
+on:
+  push:
+    paths:
+      - public/favicon.ico
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download favicon from live site
+        run: curl -fsSL https://jack.smartrentals.shop/favicon.ico -o public/favicon.ico
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet -- public/favicon.ico; then
+            git config user.name "Freebuff"
+            git config user.email "cloud@freebuff.local"
+            git add public/favicon.ico
+            git commit -m "Sync favicon.ico from live site"
+            git push
+          fi
