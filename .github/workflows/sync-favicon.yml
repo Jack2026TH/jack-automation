@@ -1,8 +1,6 @@
 name: Sync favicon
 on:
   push:
-    paths:
-      - public/favicon.ico
   workflow_dispatch:
 permissions:
   contents: write
