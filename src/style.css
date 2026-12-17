@@ -5,7 +5,8 @@
   --muted: #65696f;
   --line: #e2e0da;
   --accent: #229ed9;
-  --accent-dark: #1787bd;
+  --accent-strong: #0e6f9e;
+  --accent-hover: #0b5c82;
   --radius: 16px;
   --maxw: 1060px;
   color-scheme: light;
@@ -25,7 +26,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -51,11 +52,11 @@ a {
 }
 
 a:hover {
-  color: var(--accent-dark);
+  color: var(--accent-hover);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -162,13 +163,13 @@ main {
 }
 
 .button-telegram {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
-  box-shadow: 0 10px 24px -12px rgba(34, 158, 217, 0.9);
+  box-shadow: 0 10px 24px -12px rgba(14, 111, 158, 0.9);
 }
 
 .button-telegram:hover {
-  background: var(--accent-dark);
+  background: var(--accent-hover);
   color: #fff;
   transform: translateY(-1px);
 }
@@ -230,7 +231,7 @@ main {
 }
 
 .card .price {
-  padding-top: 14px;
+  padding-top: 0;
   font-size: 15px;
   font-weight: 650;
   color: var(--ink);
@@ -278,17 +279,17 @@ main {
   min-height: 44px;
   margin-top: auto;
   padding: 0 18px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-strong);
   border-radius: 999px;
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--accent-dark);
+  color: var(--accent-strong);
   text-decoration: none;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .card-link:hover {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
 }
 
@@ -307,9 +308,8 @@ main {
 .terms-list {
   display: grid;
   gap: 10px;
-  margin: 0;
-  padding: 0;
   list-style: none;
+  padding-left: 0;
 }
 
 .terms-list li {
@@ -453,7 +453,14 @@ main {
 
 @media (max-width: 420px) {
   .site-header {
-    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 18px;
+    padding-bottom: 14px;
+  }
+
+  .brand {
+    width: 100%;
   }
 
   .header-link {
