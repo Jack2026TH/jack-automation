@@ -42,3 +42,7 @@ if ! printf "%s" "$resp" | grep -q "$MARKER"; then
   exit 1
 fi
 echo "OK: выкачено. Бэкап для отката: $BACKUP"
+
+# Ротация: держим последние 10 бэкапов, остальные удаляем (свежие — первыми).
+# || true обязателен: под set -euo pipefail пустой ls без бэкапов даёт код 1 и роняет выкат.
+{ ls -1dt "$DEST".bak-* 2>/dev/null | tail -n +11 | xargs -r rm -rf; } || true
