@@ -31,8 +31,8 @@
     <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
     <link rel="canonical" href="__SITE_URL__/" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <title>Джек — архитектор автоматизации бизнеса · Jack Automation</title>
     <link rel="stylesheet" href="/src/style.css" />
+    <title>Джек — архитектор автоматизации бизнеса · Jack Automation</title>
   </head>
   <body>
     <header class="site-header">
@@ -231,6 +231,10 @@
           <a href="https://t.me/Jack_AI_Architect" target="_blank" rel="noopener">Telegram @Jack_AI_Architect</a>
           <a href="https://t.me/bots_automatizaciya_ai_biz" target="_blank" rel="noopener">Канал t.me/bots_automatizaciya_ai_biz</a>
         </p>
+        <!-- Счётчик открытий. Картинку отдаёт Worker из worker/views.js: она же и
+             считает запрос, поэтому скриптов и куки нет. Пока VIEWS_ENDPOINT не задан
+             при сборке, блока нет вовсе. -->
+        <p class="footer-views">__VIEWS_BADGE__</p>
       </div>
     </footer>
   </body>
