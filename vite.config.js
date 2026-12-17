@@ -8,7 +8,7 @@ const siteUrl = (process.env.SITE_URL || "").replace(/\/+$/, "");
 const viewsEndpoint = (process.env.VIEWS_ENDPOINT || "").replace(/\/+$/, "");
 
 const viewsBadge = viewsEndpoint
-  ? `<img class="views-badge" src="${viewsEndpoint}/views.svg" width="160" height="20" alt="" decoding="async" referrerpolicy="no-referrer" />`
+  ? `<img class="views-badge" src="${viewsEndpoint}/views.svg?v=2" width="160" height="20" alt="" decoding="async" referrerpolicy="no-referrer" />`
   : "";
 
 export default defineConfig({
