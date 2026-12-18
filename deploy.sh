@@ -10,6 +10,15 @@
 # Откат вручную: rsync -a --delete "$DEST".bak-<TS>/ "$DEST"/  (пути печатаются в конце).
 set -euo pipefail
 
+# Заморозка выката (jack-deploy-freeze): ручной запуск тоже уважает флаг.
+if [ -e /etc/jack-deploy-freeze ]; then
+  echo "DEPLOY_FREEZE: /etc/jack-deploy-freeze, выкат не запускаю"
+  exit 0
+fi
+# Один выкат за раз (ручной и авто); второй не ждёт, а пропускается.
+exec 8>/run/lock/jack-automation-deploy.lock
+flock -n 8 || { echo "DEPLOY_SKIP: другой выкат уже идёт"; exit 0; }
+
 REPO=/root/jack-automation
 DEST=/opt/rent-oleg-runtime/nginx-cutover/conf.d/jack-ui
 export SITE_URL="${SITE_URL:-https://jack.smartrentals.shop}"
